@@ -2,12 +2,10 @@ import Head from "next/head";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/sections/hero-section";
-import { AboutMeSection } from "@/components/sections/about-me-section";
-import { EducationSection } from "@/components/sections/education-section";
-import { SelfLearningSection } from "@/components/sections/self-learning-section";
-import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
-import { ServicesSection } from "@/components/sections/services-section";
+import { AboutMeSection } from "@/components/sections/about-me-section";
+import { ExpertiseSection } from "@/components/sections/expertise-section";
+import { JourneySection } from "@/components/sections/journey-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { Toaster } from "@/components/ui/toast";
@@ -93,21 +91,21 @@ function HomeContent() {
       </Head>
 
       <Toaster />
-      <div className="flex flex-col min-h-screen">
-        <div
-          className="fixed wallpaper opacity-20 inset-0 z-[-1]"
-          data-ai-hint="abstract particles"
-          aria-hidden="true"
-        ></div>
+      <div
+        className="app-shell flex min-h-screen flex-col bg-paper text-ink"
+        dir={isAr ? "rtl" : "ltr"}
+        lang={language}
+      >
+        <a href="#main-content" className="skip-link">
+          {isAr ? "تخطَّ إلى المحتوى" : "Skip to content"}
+        </a>
         <Header />
-        <main className="flex-grow">
+        <main id="main-content" className="flex-grow">
           <HeroSection />
-          <AboutMeSection />
-          <EducationSection />
-          <SelfLearningSection />
-          <SkillsSection />
           <ProjectsSection />
-          <ServicesSection />
+          <AboutMeSection />
+          <ExpertiseSection />
+          <JourneySection />
           <ContactSection />
         </main>
         <Footer />

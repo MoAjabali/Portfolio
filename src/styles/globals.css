@@ -2,123 +2,129 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @layer base {
   :root {
-    --background: hsl(230 35% 7%);
-    --foreground: hsl(210 40% 98%);
+    --paper: #f4f0e7;
+    --paper-deep: #ece6da;
+    --stone: #e6dfd1;
+    --ink: #171614;
+    --ink-soft: #22201c;
+    --muted-ink: #5e5a52;
+    --accent: #c94727;
+    --accent-strong: #b83d1f;
+    --accent-bright: #ff7657;
+    --rule: rgba(23, 22, 20, 0.16);
+    --rule-strong: rgba(23, 22, 20, 0.38);
+    --rule-light: rgba(244, 240, 231, 0.18);
+    --rule-light-strong: rgba(244, 240, 231, 0.36);
 
-    --card: hsl(230 30% 12%);
-    --card-foreground: hsl(210 40% 98%);
-
-    --popover: hsl(230 30% 10%);
-    --popover-foreground: hsl(210 40% 98%);
-
-    --primary: hsl(270 90% 65%);
-    --primary-foreground: hsl(270 90% 98%);
-
-    --secondary: hsl(220 25% 25%);
-    --secondary-foreground: hsl(210 30% 85%);
-
-    --muted: hsl(220 20% 18%);
-    --muted-foreground: hsl(220 15% 55%);
-
-    --accent: hsl(330 90% 60%);
-    --accent-foreground: hsl(330 90% 98%);
-
-    --destructive: hsl(0 72% 51%);
-    --destructive-foreground: hsl(0 0% 100%);
-
-    --border: hsl(230 20% 25%);
-    --input: hsl(230 20% 15%);
-    --ring: hsl(270 90% 65%);
-
-    --chart-1: hsl(270 90% 65%);
-    --chart-2: hsl(330 90% 60%);
-    --chart-3: hsl(190 80% 55%);
-    --chart-4: hsl(250 60% 75%);
-    --chart-5: hsl(290 70% 70%);
-
-    --sidebar: hsl(230 35% 5%);
-    --sidebar-foreground: hsl(210 40% 95%);
-    --sidebar-primary: hsl(270 90% 65%);
-    --sidebar-primary-foreground: hsl(270 90% 98%);
-    --sidebar-accent: hsl(230 30% 20%);
-    --sidebar-accent-foreground: hsl(210 40% 98%);
-    --sidebar-border: hsl(230 20% 20%);
-    --sidebar-ring: hsl(270 90% 65%);
-
-    --radius: 0.625rem;
-
-    --font-sans: "Alexandria", system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", Roboto, sans-serif;
-    --font-heading: var(--font-sans);
-    --font-headline: var(--font-sans);
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      monospace;
-    --font-code: var(--font-mono);
-  }
-
-  .dark {
-    --background: hsl(230 35% 7%);
-    --foreground: hsl(210 40% 98%);
-    --card: hsl(230 30% 12%);
-    --card-foreground: hsl(210 40% 98%);
-    --popover: hsl(230 30% 10%);
-    --popover-foreground: hsl(210 40% 98%);
-    --primary: hsl(270 90% 65%);
-    --primary-foreground: hsl(270 90% 98%);
-    --secondary: hsl(220 25% 25%);
-    --secondary-foreground: hsl(210 30% 85%);
-    --muted: hsl(220 20% 18%);
-    --muted-foreground: hsl(220 15% 60%);
-    --accent: hsl(330 90% 60%);
-    --accent-foreground: hsl(330 90% 98%);
-    --destructive: hsl(0 72% 51%);
-    --destructive-foreground: hsl(0 0% 100%);
-    --border: hsl(230 20% 25%);
-    --input: hsl(230 20% 15%);
-    --ring: hsl(270 90% 65%);
-    --chart-1: hsl(270 90% 65%);
-    --chart-2: hsl(330 90% 60%);
-    --chart-3: hsl(190 80% 55%);
-    --chart-4: hsl(250 60% 75%);
-    --chart-5: hsl(290 70% 70%);
-    --sidebar: hsl(230 35% 5%);
-    --sidebar-foreground: hsl(210 40% 95%);
-    --sidebar-primary: hsl(270 90% 65%);
-    --sidebar-primary-foreground: hsl(270 90% 98%);
-    --sidebar-accent: hsl(230 30% 20%);
-    --sidebar-accent-foreground: hsl(210 40% 98%);
-    --sidebar-border: hsl(230 20% 20%);
-    --sidebar-ring: hsl(270 90% 65%);
+    /* Component-library tokens mapped onto the folio palette. */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: var(--stone);
+    --secondary-foreground: var(--ink);
+    --muted: var(--stone);
+    --muted-foreground: var(--muted-ink);
+    --accent-foreground: var(--paper);
+    --destructive: #b42318;
+    --destructive-foreground: #fffaf5;
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--accent-strong);
+    --radius: 0.125rem;
   }
 
   * {
     border-color: var(--border);
-    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    background-color: var(--paper);
+    font-family: var(--font-plex-sans), var(--font-readex), system-ui,
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+    margin: 0;
     min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-plex-sans), var(--font-readex), system-ui,
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] .app-shell {
+    font-family: var(--font-readex), var(--font-plex-sans), system-ui,
+      sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--accent-bright);
+  }
+
+  input,
+  textarea {
+    font: inherit;
   }
 }
 
 @theme inline {
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-heading);
-  --font-headline: var(--font-headline);
-  --font-code: var(--font-code);
+  --font-sans: var(--font-plex-sans), var(--font-readex), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-instrument), "Iowan Old Style", Georgia, serif;
+  --font-arabic: var(--font-readex), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-dm-mono), var(--font-readex), ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted-ink);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-foreground: var(--paper);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rule-light: var(--rule-light);
+  --color-rule-light-strong: var(--rule-light-strong);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -130,44 +136,421 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-dm-mono), var(--font-readex), ui-monospace, monospace;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: none;
+    background-color: var(--accent-strong);
+  }
+
+  .on-ink .eyebrow {
+    color: rgba(244, 240, 231, 0.68);
+  }
+
+  .on-ink .eyebrow::before {
+    background-color: var(--accent-bright);
+  }
+
+  .btn-primary,
+  .btn-outline,
+  .btn-bright,
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-family: var(--font-plex-sans), var(--font-readex), sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    font-weight: 500;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .btn-primary {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--paper);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-bright {
+    background-color: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: var(--ink);
+  }
+
+  .btn-bright:hover {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn-outline-light {
+    background-color: transparent;
+    border-color: var(--rule-light-strong);
+    color: var(--paper);
+  }
+
+  .btn-outline-light:hover {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .text-link,
+  .text-link-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25rem;
+    transition: color 180ms ease;
+  }
+
+  .text-link:hover {
+    color: var(--accent-strong);
+  }
+
+  .text-link-light {
+    color: var(--paper);
+  }
+
+  .text-link-light:hover {
+    color: var(--accent-bright);
+  }
+
+  .filter-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--muted-ink);
+    font-family: var(--font-dm-mono), var(--font-readex), ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .filter-tab:hover {
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+
+  .filter-tab[aria-pressed="true"] {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--font-dm-mono), var(--font-readex), ui-monospace, monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.55rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule-strong);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 180ms ease;
+  }
+
+  .field-input::placeholder {
+    color: rgba(23, 22, 20, 0.4);
+  }
+
+  .field-input:focus {
+    border-bottom-color: var(--accent-strong);
+    box-shadow: 0 1px 0 0 var(--accent-strong);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-bottom-color: var(--destructive);
+  }
+
+  .field-error {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--destructive);
+  }
+
+  .portrait-plate img {
+    mix-blend-mode: multiply;
+  }
+
+  .contact-email {
+    font-size: 1.35rem;
+  }
+
+  @media (min-width: 640px) {
+    .contact-email {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-email {
+      font-size: 2.1rem;
+    }
+  }
+
+  [dir="rtl"] .contact-email {
+    font-family: var(--font-plex-sans), var(--font-readex), sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    [dir="rtl"] .contact-email {
+      font-size: 1.45rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [dir="rtl"] .contact-email {
+      font-size: clamp(1.35rem, 1.75vw, 1.8rem);
+    }
+  }
+
+  .tag-list {
+    row-gap: 0.45rem;
+  }
+
+  .tag-list li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tag-list li + li::before {
+    content: "/";
+    margin-inline: 0.6rem;
+    opacity: 0.35;
+  }
 }
 
 @layer utilities {
-  .wallpaper {
-    background-image: url("/stars.jpg");
-    background-attachment: fixed;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  .icon-flip-rtl {
+    flex: none;
+  }
+
+  [dir="rtl"] .icon-flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .eyebrow,
+  [dir="rtl"] .field-label {
+    font-family: var(--font-readex), var(--font-plex-sans), sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  [dir="rtl"] .eyebrow {
+    font-size: 0.76rem;
+  }
+
+  [dir="rtl"] .field-label {
+    font-size: 0.72rem;
+  }
+
+  [dir="rtl"] .filter-tab {
+    font-family: var(--font-readex), var(--font-plex-sans), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  [dir="rtl"] .font-mono {
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] .font-display {
+    font-family: var(--font-readex), var(--font-plex-sans), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  [dir="rtl"] .font-display em {
+    font-style: normal;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -6rem;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.85rem 1rem;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.app-root [data-slot="toast"] {
+  border-radius: 2px;
+  border-color: var(--rule-strong);
+  background-color: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 rgba(23, 22, 20, 0.14);
+}
+
+@keyframes folio-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: folio-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+.mobile-nav-panel {
+  animation: folio-menu-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .mobile-nav-panel {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .project-card:hover .project-media video,
+  .project-media:hover video {
+    transform: none !important;
   }
 }

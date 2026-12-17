@@ -1,6 +1,48 @@
 import "@/styles/globals.css";
 import Head from "next/head";
 import Script from "next/script";
+import {
+  DM_Mono,
+  IBM_Plex_Sans,
+  Instrument_Serif,
+  Readex_Pro,
+} from "next/font/google";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const readexPro = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-readex",
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+const fontClasses = [
+  instrumentSerif.variable,
+  plexSans.variable,
+  readexPro.variable,
+  dmMono.variable,
+].join(" ");
 
 export default function App({ Component, pageProps }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moajabali.com";
@@ -12,8 +54,8 @@ export default function App({ Component, pageProps }) {
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5"
         />
-        <meta name="theme-color" content="#0a0a0a" />
-        <meta name="msapplication-TileColor" content="#0a0a0a" />
+        <meta name="theme-color" content="#F4F0E7" />
+        <meta name="msapplication-TileColor" content="#F4F0E7" />
 
         <meta
           name="application-name"
@@ -75,12 +117,6 @@ export default function App({ Component, pageProps }) {
         <meta name="googlebot" content="index, follow" />
         <meta name="bingbot" content="index, follow" />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
       </Head>
 
       <Script
@@ -148,7 +184,9 @@ export default function App({ Component, pageProps }) {
         }}
       />
 
-      <Component {...pageProps} />
+      <div className={`${fontClasses} app-root`}>
+        <Component {...pageProps} />
+      </div>
     </>
   );
 }

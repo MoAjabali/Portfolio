@@ -1,117 +1,141 @@
-"use client"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import * as z from "zod"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { toast } from "@/components/ui/toast"
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
+import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Mail, MapPin, Phone, Send } from "lucide-react";
 import {
-  Mail,
-  Send,
-  Linkedin,
-  Github,
-  Phone,
-  User,
-  MessageSquare,
-  Twitter,
-  Facebook
-} from "lucide-react"
-import Link from "next/link"
-import { useScrollAnimation } from "@/hooks/useScrollAnimation"
-import { useLanguage } from "@/context/LanguageContext"
+  FacebookIcon,
+  GithubIcon,
+  LinkedinIcon,
+  XIcon,
+} from "@/components/ui/social-icons";
+import { toast } from "@/components/ui/toast";
+import { useLanguage } from "@/context/LanguageContext";
 
-import emailjs from "@emailjs/browser"
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Invalid email address." }),
+const schemaEn = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, { message: "Please enter your name (at least 2 characters)." }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address." }),
   message: z
     .string()
-    .min(10, { message: "Message must be at least 10 characters." })
-})
+    .trim()
+    .min(10, { message: "Please write a message of at least 10 characters." }),
+});
 
-const translations = {
+const schemaAr = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, { message: "يرجى إدخال الاسم (حرفان على الأقل)." }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "يرجى إدخال بريد إلكتروني صحيح." }),
+  message: z
+    .string()
+    .trim()
+    .min(10, { message: "يرجى كتابة رسالة من 10 أحرف على الأقل." }),
+});
+
+const socials = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/moajabali/",
+    icon: LinkedinIcon,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/MoAjabali",
+    icon: GithubIcon,
+  },
+  {
+    label: "X / Twitter",
+    href: "https://x.com/MoAjabali",
+    icon: XIcon,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/MoAjabali",
+    icon: FacebookIcon,
+  },
+];
+
+const copy = {
   en: {
-    title: "Connect With Me",
-    subtitle: "Let's Talk About Stars, Code, or Anything In Between",
-    sendMessage: "Send a Message",
-    fullName: "Full Name",
-    namePlaceholder: "Your Name",
-    emailAddress: "Email Address",
-    emailPlaceholder: "your.email@example.com",
-    yourMessage: "Your Message",
-    messagePlaceholder: "Tell me about your project or just say hi!",
-    sendButton: "Send Message",
-    directContact: "Direct Contact",
-    findMeOnline: "Find Me Online",
-    linkedinProfile: "LinkedIn Profile",
-    twitterX: "Twitter / X",
-    github: "GitHub",
-    facebookProfile: "Facebook Profile",
-    successTitle: "Message Sent Successfully!",
-    successDesc: "Thanks for reaching out. I'll get back to you soon!",
-    errorTitle: "Failed to Send Message",
-    errorDesc: "Please try again or contact me directly via email."
+    eyebrow: "Contact",
+    headingBefore: "Have a project in mind?",
+    headingAccent: "Let's build it properly.",
+    body: "Tell me what you're building, where you're stuck, or where you need a second pair of hands. Share a few details and I'll get back to you by email.",
+    directLabel: "Direct contact",
+    onlineLabel: "Find me online",
+    location: "Sana'a, Yemen",
+    formEyebrow: "Reply card",
+    formTitle: "Send a message",
+    nameLabel: "Full name",
+    namePlaceholder: "Your name",
+    emailLabel: "Email address",
+    emailPlaceholder: "you@example.com",
+    messageLabel: "Your message",
+    messagePlaceholder: "Tell me about the project, the problem, or just say hello.",
+    sendButton: "Send message",
+    sending: "Sending...",
+    formNote: "Your details are only used to reply to this message.",
+    successTitle: "Message sent successfully",
+    successDesc: "Thanks for reaching out. I'll get back to you by email soon.",
+    errorTitle: "Failed to send message",
+    errorDesc: "Please try again or email me directly at Mohammed.Aljablai@gmail.com.",
+    emailAria: "Email Mohammed Aljablai",
   },
   ar: {
-    title: "تواصل معي",
-    subtitle: "دعنا نتحدث عن النجوم والبرمجة أو أي شيء آخر",
-    sendMessage: "أرسل رسالة",
-    fullName: "الاسم الكامل",
+    eyebrow: "تواصل",
+    headingBefore: "لديك فكرة مشروع؟",
+    headingAccent: "لنجعلها تعمل بشكل صحيح.",
+    body: "أخبرني بما تبنيه، أو أين تتعطّل الأمور، أو أين تحتاج إلى يد إضافية. شاركني بعض التفاصيل وسأعود إليك عبر البريد الإلكتروني.",
+    directLabel: "تواصل مباشر",
+    onlineLabel: "تابعني على الإنترنت",
+    location: "صنعاء، اليمن",
+    formEyebrow: "بطاقة رد",
+    formTitle: "أرسل رسالة",
+    nameLabel: "الاسم الكامل",
     namePlaceholder: "اسمك",
-    emailAddress: "البريد الإلكتروني",
-    emailPlaceholder: "بريدك@مثال.كوم",
-    yourMessage: "رسالتك",
-    messagePlaceholder: "أخبرني عن مشروعك أو فقط قل مرحباً!",
+    emailLabel: "البريد الإلكتروني",
+    emailPlaceholder: "you@example.com",
+    messageLabel: "رسالتك",
+    messagePlaceholder: "أخبرني عن المشروع أو المشكلة، أو فقط قل مرحبًا.",
     sendButton: "إرسال الرسالة",
-    directContact: "اتصال مباشر",
-    findMeOnline: "تابعني على الإنترنت",
-    linkedinProfile: "حساب لينكد إن",
-    twitterX: "تويتر / إكس",
-    github: "جيت هاب",
-    facebookProfile: "حساب فيسبوك",
-    successTitle: "تم إرسال الرسالة بنجاح!",
-    successDesc: "شكراً للتواصل. سأرد عليك قريباً!",
-    errorTitle: "فشل في إرسال الرسالة",
-    errorDesc: "يرجى المحاولة مرة أخرى أو التواصل معي مباشرة عبر البريد الإلكتروني."
-  }
-}
+    sending: "جاري الإرسال...",
+    formNote: "تُستخدم بياناتك فقط للرد على هذه الرسالة.",
+    successTitle: "تم إرسال الرسالة بنجاح",
+    successDesc: "شكرًا لتواصلك، سأرد عليك عبر البريد الإلكتروني قريبًا.",
+    errorTitle: "تعذّر إرسال الرسالة",
+    errorDesc: "يرجى المحاولة مرة أخرى أو مراسلتي مباشرة على Mohammed.Aljablai@gmail.com.",
+    emailAria: "راسل محمد الجبلي عبر البريد",
+  },
+};
 
 export function ContactSection() {
-  const { language } = useLanguage()
+  const { language } = useLanguage();
+  const t = copy[language];
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    reset
+    reset,
   } = useForm({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(language === "ar" ? schemaAr : schemaEn),
     defaultValues: {
       name: "",
       email: "",
-      message: ""
-    }
-  })
-
-  const [sectionRef, isSectionVisible] = useScrollAnimation({
-    threshold: 0.05,
-    triggerOnce: true
-  })
-  const [headerRef, isHeaderVisible] = useScrollAnimation({
-    threshold: 0.5,
-    triggerOnce: true
-  })
-  const [formCardRef, isFormCardVisible] = useScrollAnimation({
-    threshold: 0.2,
-    triggerOnce: true
-  })
-  const [infoCardRef, isInfoCardVisible] = useScrollAnimation({
-    threshold: 0.2,
-    triggerOnce: true
-  })
+      message: "",
+    },
+  });
 
   async function onSubmit(values) {
     try {
@@ -119,263 +143,209 @@ export function ContactSection() {
         from_name: values.name,
         from_email: values.email,
         message: values.message,
-        to_email: "mohammed.aljablai@gmail.com"
-      }
+        to_email: "Mohammed.Aljablai@gmail.com",
+      };
 
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
         templateParams,
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      )
+      );
 
       toast.add({
-        title: translations[language].successTitle,
-        description: translations[language].successDesc,
+        title: t.successTitle,
+        description: t.successDesc,
         type: "success",
-      })
+      });
 
-      reset()
+      reset();
     } catch (error) {
-      console.error("Error sending email:", error)
+      console.error("Error sending email:", error);
       toast.add({
-        title: translations[language].errorTitle,
-        description: translations[language].errorDesc,
-        type: "error"
-      })
+        title: t.errorTitle,
+        description: t.errorDesc,
+        type: "error",
+      });
     }
   }
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
-      dir={language === "en" ? "ltr" : "rtl"}
-      className="py-16 md:py-24 bg-background/80 backdrop-blur-sm"
+      className="on-ink scroll-mt-24 border-b border-paper/10 bg-ink py-20 text-paper md:py-28"
     >
-      <div className="container max-w-screen-lg px-4 mx-auto">
-        <header
-          ref={headerRef}
-          className={`mb-12 text-center transition-all duration-700 ease-out ${
-            isHeaderVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-10"
-          }`}
-          style={{ transitionDelay: isHeaderVisible ? "0.05s" : "0s" }}
-        >
-          <h2 className="text-4xl font-bold font-headline text-foreground sm:text-5xl">
-            {translations[language].title}
+      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h2 className="mt-5 max-w-[13ch] font-display text-[clamp(2.8rem,5.2vw,4.9rem)] leading-[0.97] tracking-[-0.02em] text-paper">
+            {t.headingBefore}{" "}
+            <em className="italic text-accent-bright">{t.headingAccent}</em>
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            {translations[language].subtitle}
+          <p className="mt-6 max-w-lg text-[1.05rem] leading-[1.75] text-paper/70">
+            {t.body}
           </p>
-        </header>
 
-        <div className="grid items-start grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
-          <div
-            ref={formCardRef}
-            className={`transition-all duration-700 ease-out ${
-              isFormCardVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-10"
-            }`}
-            style={{ transitionDelay: isFormCardVisible ? "0.1s" : "0s" }}
-          >
-            <Card className="shadow-xl bg-card/80">
-              <CardHeader>
-                <CardTitle className="flex items-center text-2xl font-headline text-foreground">
-                  <Send className={`${language === "en" ? "mr-3" : "ml-3"} h-7 w-7 text-primary`} /> {translations[language].sendMessage}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form
-                  onSubmit={handleSubmit(onSubmit)}
-                  className="space-y-6"
-                  noValidate
-                >
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="name"
-                      className="flex items-center text-muted-foreground"
-                    >
-                      <User className={`${language === "en" ? "mr-2" : "ml-2"} h-4 w-4`} />
-                      {translations[language].fullName}
-                    </Label>
-                    <Input
-                      id="name"
-                      type="text"
-                      placeholder={translations[language].namePlaceholder}
-                      aria-invalid={!!errors.name}
-                      className={`bg-input text-foreground placeholder:text-muted-foreground/70 h-10 ${errors.name ? "border-destructive focus-visible:ring-destructive/50" : ""}`}
-                      {...register("name")}
-                    />
-                    {errors.name && (
-                      <p className="text-sm font-medium text-destructive">
-                        {errors.name.message}
-                      </p>
-                    )}
-                  </div>
+          <div className="mt-10 border-t border-paper/15 pt-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">
+              {t.directLabel}
+            </p>
+            <a
+              href="mailto:Mohammed.Aljablai@gmail.com"
+              dir="ltr"
+              aria-label={t.emailAria}
+              className="contact-email mt-3 inline-block max-w-full break-words font-display leading-tight text-paper underline decoration-paper/30 underline-offset-8 transition-colors hover:text-accent-bright hover:decoration-accent-bright"
+            >
+              Mohammed.Aljablai@gmail.com
+            </a>
 
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="email"
-                      className="flex items-center text-muted-foreground"
-                    >
-                      <Mail className={`${language === "en" ? "mr-2" : "ml-2"} h-4 w-4`} />
-                      {translations[language].emailAddress}
-                    </Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder={translations[language].emailPlaceholder}
-                      aria-invalid={!!errors.email}
-                      className={`bg-input text-foreground placeholder:text-muted-foreground/70 h-10 ${errors.email ? "border-destructive focus-visible:ring-destructive/50" : ""}`}
-                      {...register("email")}
-                    />
-                    {errors.email && (
-                      <p className="text-sm font-medium text-destructive">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label
-                      htmlFor="message"
-                      className="flex items-center text-muted-foreground"
-                    >
-                      <MessageSquare className={`${language === "en" ? "mr-2" : "ml-2"} h-4 w-4`} />
-                      {translations[language].yourMessage}
-                    </Label>
-                    <Textarea
-                      id="message"
-                      placeholder={translations[language].messagePlaceholder}
-                      rows={5}
-                      aria-invalid={!!errors.message}
-                      className={`bg-input text-foreground placeholder:text-muted-foreground/70 ${errors.message ? "border-destructive focus-visible:ring-destructive/50" : ""}`}
-                      {...register("message")}
-                    />
-                    {errors.message && (
-                      <p className="text-sm font-medium text-destructive">
-                        {errors.message.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={isSubmitting}
-                    className="w-full font-semibold transition-shadow duration-300 shadow-lg hover:shadow-primary/50 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <Send className={`${language === "en" ? "mr-0.5" : "ml-0.5"} h-5 w-5`} />
-                    {isSubmitting ? (
-                      language === "en" ? "Sending..." : "جاري الإرسال..."
-                    ) : (
-                      translations[language].sendButton
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-paper/70">
+              <a
+                href="tel:+967770201264"
+                dir="ltr"
+                className="inline-flex min-h-10 items-center gap-2 transition-colors hover:text-accent-bright"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                +967 770 201 264
+              </a>
+              <span className="inline-flex min-h-10 items-center gap-2">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                {t.location}
+              </span>
+            </div>
           </div>
 
-          <div
-            ref={infoCardRef}
-            className={`space-y-6 transition-all duration-700 ease-out ${
-              isInfoCardVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-10"
-            }`}
-            style={{ transitionDelay: isInfoCardVisible ? "0.15s" : "0s" }}
-          >
-            <Card className="shadow-xl bg-card/80">
-              <CardHeader>
-                <CardTitle className="flex items-center text-2xl font-headline text-foreground">
-                  <Mail className={`${language === "en" ? "mr-3" : "ml-3"} h-7 w-7 text-primary`} />
-                  {translations[language].directContact}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-muted-foreground">
-                <p className="flex items-center">
-                  <Mail className={`${language === "en" ? "mr-2" : "ml-2"} h-5 w-5 text-primary/80`} />{" "}
-                  Mohammed.Aljablai@gmail.com
-                </p>
-                <p className="flex items-center">
-                  <Phone className={`${language === "en" ? "mr-2 text" : "ml-2"} h-5 w-5 text-primary/80`} />
-                  <span dir="ltr">{"+967 770 201 264"}</span>
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="shadow-xl bg-card/80">
-              <CardHeader>
-                <CardTitle className="flex items-center text-2xl font-headline text-foreground">
-                  <Linkedin className={`${language === "en" ? "mr-3" : "ml-3"} h-7 w-7 text-primary`} />
-                  {translations[language].findMeOnline}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button
-                  variant="outline"
-                  asChild
-                  className="justify-start w-full hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Link
-                    href="https://www.linkedin.com/in/moajabali/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex"
-                  >
-                    <Linkedin className={`${language === "en" ? "mr-2" : "ml-2"} h-5 w-5`} /> {translations[language].linkedinProfile}
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="justify-start w-full hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Link
-                    href="https://x.com/MoAjabali"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex"
-                  >
-                    <Twitter className={`${language === "en" ? "mr-2" : "ml-2"} h-5 w-5`} /> {translations[language].twitterX}
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="justify-start w-full hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Link
-                    href="https://github.com/MoAjabali"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex"
-                  >
-                    <Github className={`${language === "en" ? "mr-2" : "ml-2"} h-5 w-5`} /> {translations[language].github}
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="justify-start w-full hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Link
-                    href="https://www.facebook.com/MoAjabali"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex"
-                  >
-                    <Facebook className={`${language === "en" ? "mr-2" : "ml-2"} h-5 w-5`} /> {translations[language].facebookProfile}
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
+          <div className="mt-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">
+              {t.onlineLabel}
+            </p>
+            <ul className="mt-3 grid border-t border-paper/15 sm:max-w-md sm:grid-cols-2 sm:gap-x-6">
+              {socials.map((social) => {
+                const Icon = social.icon;
+
+                return (
+                  <li key={social.label} className="border-b border-paper/15">
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex min-h-12 items-center justify-between gap-3 text-sm text-paper/80 transition-colors hover:text-accent-bright"
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <Icon className="h-4 w-4" />
+                        {social.label}
+                      </span>
+                      <ArrowUpRight
+                        className="icon-flip-rtl h-4 w-4 opacity-50 transition-opacity group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
+        </div>
+
+        <div className="lg:col-span-6">
+          <div className="border border-paper/25 bg-paper p-6 text-ink sm:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-rule-strong pb-5">
+              <div>
+                <p className="eyebrow">{t.formEyebrow}</p>
+                <h3 className="mt-3 font-display text-[2rem] leading-none text-ink">
+                  {t.formTitle}
+                </h3>
+              </div>
+              <Send
+                className="mt-1 h-5 w-5 shrink-0 text-accent-strong"
+                aria-hidden="true"
+              />
+            </div>
+
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="mt-6 space-y-6"
+              noValidate
+            >
+              <div>
+                <label htmlFor="name" className="field-label">
+                  {t.nameLabel}
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder={t.namePlaceholder}
+                  aria-invalid={errors.name ? "true" : "false"}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  className="field-input mt-2"
+                  {...register("name")}
+                />
+                {errors.name && (
+                  <p id="name-error" className="field-error">
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="email" className="field-label">
+                  {t.emailLabel}
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  dir="ltr"
+                  autoComplete="email"
+                  placeholder={t.emailPlaceholder}
+                  aria-invalid={errors.email ? "true" : "false"}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  className="field-input mt-2"
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p id="email-error" className="field-error">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="message" className="field-label">
+                  {t.messageLabel}
+                </label>
+                <textarea
+                  id="message"
+                  rows={5}
+                  placeholder={t.messagePlaceholder}
+                  aria-invalid={errors.message ? "true" : "false"}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  className="field-input mt-2 min-h-36 resize-y"
+                  {...register("message")}
+                />
+                {errors.message && (
+                  <p id="message-error" className="field-error">
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary w-full disabled:opacity-60"
+              >
+                {isSubmitting ? t.sending : t.sendButton}
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+          <p className="mt-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-paper/45">
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.formNote}
+          </p>
         </div>
       </div>
     </section>
-  )
+  );
 }
