@@ -1,15 +1,15 @@
 # Portfolio Project
 
-A modern, bilingual (English/Arabic) portfolio website built with Next.js 15, React 19, Tailwind CSS 4, and the latest shadcn/ui components powered by Base UI. Optimized for SEO with structured data, sitemap generation, and PWA support.
+A bilingual (English/Arabic) portfolio website built with Next.js 16, React 19, Tailwind CSS 4, and Base UI. The visual system is an editorial "Working Folio" (paper, ink, vermilion, Instrument Serif + IBM Plex Sans + Readex Pro + DM Mono); see [design.md](design.md) for the full direction. Optimized for SEO with structured data, sitemap generation, and PWA support.
 
 ## Features
 
 ### Core Features
 - **Responsive Design**: Mobile-first layout that works on all screen sizes
 - **Bilingual Support**: English (LTR) and Arabic (RTL) language toggle via LanguageContext
-- **Modern UI Components**: Built with the latest shadcn/ui v4 + Base UI (Radix-free architecture)
-- **Smooth Scroll Animations**: Section reveal animations on scroll using custom useScrollAnimation hook
-- **Contact Form**: EmailJS integration with Zod validation and react-hook-form
+- **Modern UI Components**: Built with shadcn/ui v4 + Base UI primitives where useful, plus custom folio components
+- **Restrained Motion**: Hero entrance, hover states, and reduced-motion support without scroll-hiding content
+- **Contact Form**: EmailJS integration with localized Zod validation and react-hook-form
 - **Toast Notifications**: Success/error feedback with Base UI Toast system
 - **Social Links**: LinkedIn, Twitter/X, GitHub, Facebook integration
 
@@ -34,30 +34,29 @@ A modern, bilingual (English/Arabic) portfolio website built with Next.js 15, Re
 - **Security Headers**: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
 - **Image Optimization**: Automatic AVIF/WebP formats via Next.js Image
 
-### Sections
-1. **Hero Section**: Personal introduction and call-to-action
-2. **About Me**: Bio and background information
-3. **Education**: Academic history and certifications
-4. **Self-Learning**: Courses and self-paced learning
-5. **Skills**: Technical skills with progress indicators
-6. **Projects**: Work showcase with video demos
-7. **Services**: Offered services
-8. **Contact**: Email contact form + direct contact info + social links
+### Sections (work-first order)
+1. **Hero**: Editorial cover with introduction, portrait, and proof facts
+2. **Selected Work (`#projects`)**: Filterable project index with a featured cover story, video demos, and demo/source links
+3. **About (`#about`)**: Bio and a ruled "at a glance" record
+4. **Expertise (`#skills`, `#services`)**: Capability ledgers and ruled service list on the stone band
+5. **Journey (`#education`, `#self-learning`)**: Academic record and interactive self-learning index
+6. **Contact (`#contact`)**: Ink close with direct contact/social links and the paper reply-card form
 
 ## Technologies
 
 | Category       | Stack                                                                 |
 |----------------|-----------------------------------------------------------------------|
-| Framework      | Next.js 15 (Pages Router)                                             |
+| Framework      | Next.js 16 (Pages Router, Turbopack build)                            |
 | UI Library     | React 19                                                              |
 | Styling        | Tailwind CSS 4, CVA (Class Variance Authority), tw-animate-css        |
-| Component Kit  | shadcn/ui v4 + @base-ui/react (Button, Card, Input, Toast, etc.)      |
+| Component Kit  | shadcn/ui v4 + @base-ui/react (toast) + custom folio components       |
+| Fonts          | Instrument Serif, IBM Plex Sans, Readex Pro, DM Mono (next/font)      |
 | Forms          | react-hook-form + @hookform/resolvers + Zod v4 validation             |
-| Icons          | lucide-react                                                          |
+| Icons          | lucide-react + local SVG social icons                                 |
 | Utilities      | clsx, tailwind-merge, @/lib/utils                                     |
-| Email          | @emailjs/browser (client-side form submission)                        |
+| Email          | @emailjs/browser 5 (client-side form submission)                      |
 | Languages      | JavaScript + JSX (Arabic/English content)                             |
-| Build Tooling  | PostCSS, ESLint 9                                                     |
+| Build Tooling  | PostCSS, ESLint 9 (latest compatible with eslint-config-next 16)      |
 
 ## Project Structure
 
@@ -70,17 +69,15 @@ Portfolio/
 │   ├── favicon.ico                  # Site icon
 │   ├── logo.svg                     # SVG logo
 │   ├── profile.png                  # Profile image for OG tags
+│   ├── posters/                     # Poster frames for project videos
 │   └── *.webm                       # Project demo videos
 ├── src/
 │   ├── components/
 │   │   ├── layout/                  # Header, Footer
-│   │   ├── sections/                # Page sections (hero, about, projects, contact, etc.)
-│   │   └── ui/                      # shadcn/ui components (no form wrapper — uses raw inputs)
+│   │   ├── sections/                # hero, projects, about-me, expertise, journey, contact
+│   │   └── ui/                      # toast primitive + social icons
 │   ├── context/
-│   │   └── LanguageContext.js       # EN/AR language provider
-│   ├── hooks/
-│   │   ├── use-mobile.js
-│   │   └── useScrollAnimation.ts    # IntersectionObserver scroll reveals
+│   │   └── LanguageContext.js       # EN/AR language provider (useSyncExternalStore)
 │   ├── lib/
 │   │   └── utils.js                 # cn() helper
 │   ├── pages/
@@ -144,6 +141,8 @@ npm run dev
 # -> http://localhost:3000
 ```
 
+`dev` runs Next.js 16 with `--webpack` to avoid a Turbopack dev-server MIME bug affecting the Pages Router’s `_clientMiddlewareManifest.js` in 16.5.3. Production builds still use Turbopack.
+
 ### Production Build
 
 ```bash
@@ -191,7 +190,7 @@ npm run lint
 
 This project now uses the **latest shadcn/ui v4** backed by **@base-ui/react** instead of Radix UI. Key differences you'll see in the codebase:
 
-- **No dedicated `form` component**: Old shadcn `Form`, `FormField`, `FormItem`, `FormControl`, `FormLabel`, `FormMessage` wrappers are no longer included. Instead, the contact form in [contact-section.js](file:///home/moajabali/main/Programing/Full-Stack/myProject/Frontend/Portfolio/src/components/sections/contact-section.js) uses react-hook-form's `register()` pattern directly with raw [input.jsx](file:///home/moajabali/main/Programing/Full-Stack/myProject/Frontend/Portfolio/src/components/ui/input.jsx), [textarea.jsx](file:///home/moajabali/main/Programing/Full-Stack/myProject/Frontend/Portfolio/src/components/ui/textarea.jsx), and [label.jsx](file:///home/moajabali/main/Programing/Full-Stack/myProject/Frontend/Portfolio/src/components/ui/label.jsx). Validation errors are rendered inline from `formState.errors`.
+- **No dedicated `form` component**: Old shadcn form wrappers are no longer included. Instead, the contact form in [contact-section.js](file:///home/moajabali/main/Programing/Full-Stack/myProject/Frontend/Portfolio/src/components/sections/contact-section.js) uses react-hook-form's `register()` pattern directly with styled native `<input>`, `<textarea>`, and `<label>` elements. Validation errors are rendered inline from `formState.errors`.
 - **`@base-ui/react/*` primitives**: Input, Button, Toast now extend `@base-ui/react/input`, `@base-ui/react/button`, `@base-ui/react/toast` respectively.
 - **`components.json`**: Confirmed on Base UI engine.
 
