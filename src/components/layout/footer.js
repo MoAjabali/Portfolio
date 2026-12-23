@@ -13,7 +13,7 @@ const copy = {
     contact: "Contact",
     backToTop: "Back to top",
     rights: "All rights reserved.",
-    built: "Designed & built by Mohammed Aljablai.",
+    built: "Designed & built by Mohammed Aljablai · Deployed via GitHub Actions.",
     nav: [
       { label: "Work", href: "#projects" },
       { label: "About", href: "#about" },
@@ -36,7 +36,7 @@ const copy = {
     contact: "تواصل",
     backToTop: "العودة إلى الأعلى",
     rights: "جميع الحقوق محفوظة.",
-    built: "تصميم وتطوير محمد الجبلي.",
+    built: "تصميم وتطوير محمد الجبلي · نشر آلي عبر GitHub Actions.",
     nav: [
       { label: "أعمالي", href: "#projects" },
       { label: "من أنا", href: "#about" },
